@@ -1,0 +1,24 @@
+{
+  "name": "nothingbeat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple, fast web-based community communication platform (Discord-inspired) built with Next.js, Firebase Auth & Firestore.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "firebase": "^12.18.0",
+    "framer-motion": "^11.3.0",
+    "lucide-react": "^1.33.0",
+    "next": "^14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.5"
+  }
+}
