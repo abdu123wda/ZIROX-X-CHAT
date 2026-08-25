@@ -37,3 +37,7 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# dev server logs
+dev.out.log
+dev.err.log
