@@ -1,0 +1,40 @@
+
+> zirox@1.0.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+  - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 5s
+ ○ Compiling / ...
+ ✓ Compiled / in 17.5s (1282 modules)
+ GET / 200 in 3005ms
+ GET / 200 in 199ms
+ ○ Compiling /api/servers ...
+ ✓ Compiled /api/servers in 579ms (693 modules)
+ POST /api/servers 401 in 932ms
+ GET /api/servers 401 in 18ms
+ ✓ Compiled /api/friends in 114ms (695 modules)
+ GET /api/friends 401 in 175ms
+ GET /api/friends 401 in 11ms
+ ✓ Compiled /api/auth/heartbeat in 105ms (697 modules)
+ POST /api/auth/heartbeat 401 in 147ms
+ ✓ Compiled /api/auth/logout in 102ms (699 modules)
+ POST /api/auth/logout 200 in 141ms
+ ✓ Compiled /api/auth/me in 112ms (701 modules)
+ GET /api/auth/me 200 in 149ms
+ ✓ Compiled /api/auth/register in 144ms (703 modules)
+ POST /api/auth/register 400 in 1922ms
+ POST /api/auth/register 400 in 15ms
+ POST /api/servers 401 in 13ms
+ GET /api/servers 401 in 10ms
+ POST /api/friends 401 in 11ms
+ GET /api/friends 401 in 9ms
+ GET /api/friends 401 in 10ms
+ POST /api/auth/heartbeat 401 in 10ms
+ POST /api/auth/logout 200 in 15ms
+ GET /api/auth/me 200 in 13ms
+ POST /api/auth/register 400 in 15ms
+ POST /api/auth/register 400 in 9ms
