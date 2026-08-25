@@ -1,8 +1,8 @@
 {
-  "name": "nothingbeat",
+  "name": "zirox",
   "version": "1.0.0",
   "private": true,
-  "description": "A simple, fast web-based community communication platform (Discord-inspired) built with Next.js, Firebase Auth & Firestore.",
+  "description": "Zirox - a Discord-style real-time chat platform (servers, voice/video, screen share, friends & DMs) built with Next.js + WebRTC.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,7 +10,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "firebase": "^12.18.0",
+    "@vercel/kv": "^3.0.0",
     "framer-motion": "^11.3.0",
     "lucide-react": "^1.33.0",
     "next": "^14.2.35",

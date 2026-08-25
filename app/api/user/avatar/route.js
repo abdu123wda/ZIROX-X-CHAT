@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
 import { getSessionUser } from "@/lib/serverSession";
-import { withStore } from "@/lib/store";
+import { getDb } from "@/lib/mongo";
 
 export const dynamic = "force-dynamic";
 
@@ -31,16 +29,11 @@ export async function POST(req) {
   if (buf.length > MAX_BYTES)
     return NextResponse.json({ error: "Image too large (max 3MB)." }, { status: 400 });
 
-  const ext = file.type.split("/")[1].replace("jpeg", "jpg");
-  const dir = path.join(process.cwd(), "public", "avatars");
-  await fs.mkdir(dir, { recursive: true });
-  const name = `${user.uid}-${Date.now()}.${ext}`;
-  await fs.writeFile(path.join(dir, name), buf);
-
-  const url = `/avatars/${name}`;
-  await withStore((store) => {
-    const u = store.users[user.uid];
-    if (u) u.photoURL = url;
-  });
-  return NextResponse.json({ ok: true, url });
+  // Store the picture inline as a data URL so it works on read-only / serverless
+  // filesystems (no local file writes needed). The Avatar component renders it
+  // directly.
+  const dataUrl = `data:${file.type};base64,${buf.toString("base64")}`;
+  const db = await getDb();
+  await db.collection("users").updateOne({ _id: user.uid }, { $set: { photoURL: dataUrl } });
+  return NextResponse.json({ ok: true, url: dataUrl });
 }

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { withStore } from "@/lib/store";
+import { getDb } from "@/lib/mongo";
 import { hashPassword, newId, newToken } from "@/lib/authCrypto";
 
 export const dynamic = "force-dynamic";
@@ -12,29 +12,27 @@ export async function POST(req) {
     if (password.length < 6)
       return NextResponse.json({ error: "Password must be at least 6 characters." }, { status: 400 });
 
+    const db = await getDb();
+    const taken = await db.collection("users").findOne({
+      $or: [{ email }, { username }]
+    });
+    if (taken) throw new Error("Username or email already taken");
+
     const uid = newId();
-    await withStore((store) => {
-      const taken = Object.values(store.users).some(
-        (u) => u.email === email || u.username === username
-      );
-      if (taken) throw new Error("Username or email already taken");
-      store.users[uid] = {
-        uid,
-        email,
-        username,
-        passwordHash: hashPassword(password),
-        photoURL: "",
-        bio: "",
-        status: "online",
-        lastSeen: Date.now(),
-        createdAt: Date.now()
-      };
+    await db.collection("users").insertOne({
+      _id: uid,
+      email,
+      username,
+      passwordHash: hashPassword(password),
+      photoURL: "",
+      bio: "",
+      status: "online",
+      lastSeen: Date.now(),
+      createdAt: Date.now()
     });
 
     const token = newToken();
-    await withStore((store) => {
-      store.sessions[token] = uid;
-    });
+    await db.collection("sessions").insertOne({ _id: token, uid, createdAt: Date.now() });
     const res = NextResponse.json({ ok: true, user: { uid, username, email } });
     res.cookies.set("nb_session", token, {
       httpOnly: true,

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { withStore } from "@/lib/store";
+import { getDb } from "@/lib/mongo";
 import { verifyPassword, newToken } from "@/lib/authCrypto";
 
 export const dynamic = "force-dynamic";
@@ -10,20 +10,16 @@ export async function POST(req) {
     if (!identifier || !password)
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
 
-    const uid = await withStore((store) => {
-      const user = Object.values(store.users).find(
-        (u) => u.email === identifier || u.username === identifier
-      );
-      if (!user || !verifyPassword(password, user.passwordHash))
-        throw new Error("Invalid credentials");
-      return user.uid;
+    const db = await getDb();
+    const user = await db.collection("users").findOne({
+      $or: [{ email: identifier }, { username: identifier }]
     });
+    if (!user || !verifyPassword(password, user.passwordHash))
+      throw new Error("Invalid credentials");
 
     const token = newToken();
-    await withStore((store) => {
-      store.sessions[token] = uid;
-    });
-    const res = NextResponse.json({ ok: true, user: { uid } });
+    await db.collection("sessions").insertOne({ _id: token, uid: user._id, createdAt: Date.now() });
+    const res = NextResponse.json({ ok: true, user: { uid: user._id } });
     res.cookies.set("nb_session", token, {
       httpOnly: true,
       sameSite: "lax",
